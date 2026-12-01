@@ -681,6 +681,20 @@ public final class PetMenu {
         close(player);
     }
 
+    public void collectAny(Player player) {
+        if (battles != null && battles.inBattle(player.getUniqueId())) {
+            player.sendMessage(Component.text("バトル中は回収できません。", NamedTextColor.RED));
+            return;
+        }
+        Entity entity = motion.anyPetOf(player);
+        if (entity == null) {
+            player.sendMessage(Component.text("回収できる魚がいません。", NamedTextColor.GRAY));
+            return;
+        }
+        CaptureListener.collect(player, entity, motion);
+        close(player);
+    }
+
     public void remove(Player player) {
         Entity entity = petOf(player);
         if (entity == null) {

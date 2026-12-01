@@ -122,6 +122,7 @@
 | `/uo pet rename <name>` | 名前を変える |
 | `/uo pet follow` | 追従 ON/OFF |
 | `/uo pet collect` | 回収（バケツへ） |
+| `/uo pet recall` | 見失った自分の魚を探して回収（複数ワールド対応、インベントリ満杯・バトル中は不可） |
 | `/uo pet remove` | 魚を消す |
 | `/uo pet train` / `/uo pet untrain <gu\|choki\|pa>` | 装備中の技を確認 / 外す |
 | `/uo clear` | 自分が出した魚を消す |

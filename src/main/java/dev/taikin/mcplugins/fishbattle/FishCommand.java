@@ -89,6 +89,8 @@ public final class FishCommand {
                                 .executes(context -> petFollow(context.getSource().getSender())))
                         .then(Commands.literal("collect")
                                 .executes(context -> petCollect(context.getSource().getSender())))
+                        .then(Commands.literal("recall")
+                                .executes(context -> petRecall(context.getSource().getSender())))
                         .then(Commands.literal("remove")
                                 .executes(context -> petRemove(context.getSource().getSender())))
                         .then(Commands.literal("train")
@@ -272,6 +274,7 @@ public final class FishCommand {
         sender.sendMessage(Component.text("/uo run              降参", NamedTextColor.GRAY));
         sender.sendMessage(Component.text("/uo info            個体情報", NamedTextColor.GRAY));
         sender.sendMessage(Component.text("/uo pet train       装備中の技を確認・外す", NamedTextColor.GRAY));
+        sender.sendMessage(Component.text("/uo pet recall      見失った自分の魚を回収", NamedTextColor.GRAY));
         sender.sendMessage(Component.text("/uo bucket [player]  捕獲バケツを入手", NamedTextColor.GRAY));
         sender.sendMessage(Component.text("/uo card <player> [技]  技カードを配布（管理者）", NamedTextColor.GRAY));
         sender.sendMessage(Component.text("/uo clear [all]      出した魚を消す（all は管理者）", NamedTextColor.GRAY));
@@ -329,6 +332,14 @@ public final class FishCommand {
             return 0;
         }
         menu.collect(player);
+        return 1;
+    }
+
+    private int petRecall(org.bukkit.command.CommandSender sender) {
+        if (!(sender instanceof Player player)) {
+            return 0;
+        }
+        menu.collectAny(player);
         return 1;
     }
 

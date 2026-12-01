@@ -119,6 +119,30 @@ public final class FishMotion {
         return best;
     }
 
+    public Entity anyPetOf(Player player) {
+        Entity best = null;
+        double bestDistance = Double.MAX_VALUE;
+        for (var world : Bukkit.getWorlds()) {
+            for (Entity entity : world.getEntities()) {
+                if (!hasData(entity)) {
+                    continue;
+                }
+                String owner = pdc(entity).get(FishKeys.OWNER, PersistentDataType.STRING);
+                if (owner == null || !owner.equals(player.getUniqueId().toString())) {
+                    continue;
+                }
+                double distance = entity.getWorld().equals(player.getWorld())
+                        ? entity.getLocation().distanceSquared(player.getLocation())
+                        : Double.MAX_VALUE - 1;
+                if (distance < bestDistance) {
+                    bestDistance = distance;
+                    best = entity;
+                }
+            }
+        }
+        return best;
+    }
+
     public int clear(UUID owner) {
         int removed = 0;
         for (var world : Bukkit.getWorlds()) {
